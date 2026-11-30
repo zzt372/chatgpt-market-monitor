@@ -1,11 +1,11 @@
 {
-  "score": 29.9714285714286,
+  "score": 29.0857142857143,
   "rating": "Fear",
   "category": "Fear",
-  "timestamp": "2026-11-30T20:59:59Z",
+  "timestamp": "2026-11-30T21:54:26Z",
   "source": "CNN official",
   "source_url": "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
   "endpoint": "root JSON",
-  "fetched_at": "2026-11-30T21:13:38.093350Z",
+  "fetched_at": "2026-11-30T22:14:22.533403Z",
   "ok": true
 }
