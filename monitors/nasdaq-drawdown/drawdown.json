@@ -19,7 +19,7 @@
   "drawdown_3y_pct": -14.406227892094366,
   "total_records": 7848,
   "finalized_records": 7848,
-  "fetched_at": "2026-11-30T04:15:06.903387Z",
+  "fetched_at": "2026-11-30T05:15:53.773168Z",
   "source": "Nasdaq official API",
   "source_endpoint": "https://api.nasdaq.com/api/quote/NDX/historical",
   "source_kind": "official-historical-close",
