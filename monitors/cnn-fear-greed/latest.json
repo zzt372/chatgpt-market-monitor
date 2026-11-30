@@ -2,10 +2,10 @@
   "score": 24.8857142857143,
   "rating": "Extreme Fear",
   "category": "Extreme Fear",
-  "timestamp": "2026-11-30T10:00:01Z",
+  "timestamp": "2026-11-30T11:00:01Z",
   "source": "CNN official",
   "source_url": "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
   "endpoint": "root JSON",
-  "fetched_at": "2026-11-30T10:19:46.922013Z",
+  "fetched_at": "2026-11-30T11:20:34.407082Z",
   "ok": true
 }
