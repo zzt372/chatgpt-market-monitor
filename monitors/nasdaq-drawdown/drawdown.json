@@ -17,13 +17,13 @@
   "high_3y_close": 31224.69,
   "high_3y_date": "2026-10-06",
   "drawdown_3y_pct": -12.352820796619598,
-  "total_records": 7850,
+  "total_records": 7851,
   "finalized_records": 7851,
-  "fetched_at": "2026-12-03T11:12:19.587030Z",
+  "fetched_at": "2026-12-03T11:27:40.764096Z",
   "source": "Nasdaq official API",
   "source_endpoint": "https://api.nasdaq.com/api/quote/NDX/historical",
   "source_kind": "official-historical-close",
   "fetch_method": "nasdaq-api",
-  "supplemented_records": 1,
-  "current_close_source": "nasdaq-quote-info"
+  "supplemented_records": 0,
+  "current_close_source": "nasdaq-historical"
 }
