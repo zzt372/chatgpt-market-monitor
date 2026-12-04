@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-04T21:44:10.412Z",
+  "checked_at": "2026-12-04T22:29:53.301Z",
   "valid": true,
   "checks": [
     {
@@ -60,6 +60,11 @@
       "attempts": [
         {
           "attempt": 1,
+          "passed": false,
+          "error": "Error: Official detail API response not captured: none"
+        },
+        {
+          "attempt": 2,
           "passed": true,
           "error": null
         }
