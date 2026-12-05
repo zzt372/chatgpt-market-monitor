@@ -19,7 +19,7 @@
   "drawdown_3y_pct": -36.025561131336985,
   "total_records": 10834,
   "finalized_records": 10835,
-  "fetched_at": "2026-12-05T10:37:12.916185Z",
+  "fetched_at": "2026-12-05T11:37:58.711376Z",
   "source": "Nasdaq official API",
   "source_endpoint": "https://api.nasdaq.com/api/quote/SOX/historical",
   "source_kind": "official-historical-close",
