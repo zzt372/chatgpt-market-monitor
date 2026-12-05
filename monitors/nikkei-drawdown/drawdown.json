@@ -19,7 +19,7 @@
   "drawdown_3y_pct": -17.164900145564914,
   "total_records": 19253,
   "finalized_records": 19253,
-  "fetched_at": "2026-12-05T16:41:29.086867Z",
+  "fetched_at": "2026-12-05T17:42:13.866328Z",
   "source": "FRED NIKKEI225 (Nikkei Inc.)",
   "source_endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225",
   "source_kind": "official-historical-close",
