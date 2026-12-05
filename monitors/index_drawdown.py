@@ -354,6 +354,13 @@ class IndexCollector:
                     old = json.loads(self.out.read_text(encoding="utf-8"))
                 except Exception:
                     old = None
+                if (self.symbol == "N225" and isinstance(old, dict)
+                        and str(old.get("current_date") or "") > payload["current_date"]):
+                    # A truncated or stale response must not regress the
+                    # published payload to an older session.
+                    print(f"ERROR: fetched current_date {payload['current_date']} is older than "
+                          f"published {old['current_date']}; keeping existing payload", file=sys.stderr)
+                    return 2
                 if self.heartbeat_only(old, payload, stamp):
                     print(f"{self.symbol} unchanged; keeping published copy until the hourly heartbeat")
                     return 0
@@ -467,8 +474,14 @@ class NikkeiCollector(IndexCollector):
         raise NotImplementedError("FRED returns the whole history in one document")
 
     def fetch_all(self):
-        # FRED stalls clients that claim to be a browser (checked 2026-11-10); name the tool instead.
-        req = Request(self.base, headers={"User-Agent": "chatgpt-market-monitor/1.0", "Accept": "text/csv,*/*"})
+        # FRED stalls some User-Agents until the read times out: a browser UA
+        # (checked 2026-11-10) and the bare tool name "chatgpt-market-monitor/1.0"
+        # (stalling since 2026-11-28, reproduced 2026-12-06 with both urllib and
+        # curl, so the block follows the UA string, not the client). The same
+        # name with a contact URL is answered normally; keep that form.
+        req = Request(self.base, headers={
+            "User-Agent": "chatgpt-market-monitor/1.0 (+https://github.com/zzt372/chatgpt-market-monitor)",
+            "Accept": "text/csv,*/*"})
         with urlopen(req, timeout=60) as response:
             if response.status != 200:
                 raise RuntimeError(f"FRED HTTP {response.status}")

@@ -424,6 +424,86 @@ class NikkeiTests(unittest.TestCase):
         self.assertEqual(saved["current_close_source"], "fred-historical")
         self.assertEqual(saved["supplemented_records"], 0)
 
+    def test_fetch_all_sends_contact_user_agent(self):
+        # FRED stalls the bare tool name; the contact-URL form is answered.
+        text = self.csv(history(800))
+        captured = {}
+
+        class Response:
+            status = 200
+
+            def read(self):
+                return text.encode("utf-8")
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def fake_urlopen(req, timeout=None):
+            captured["ua"] = req.get_header("User-agent")
+            captured["timeout"] = timeout
+            return Response()
+
+        with patch("index_drawdown.urlopen", fake_urlopen):
+            rows, total = self.collector.fetch_all()
+        self.assertEqual(total, 800)
+        self.assertEqual(
+            captured["ua"],
+            "chatgpt-market-monitor/1.0 (+https://github.com/zzt372/chatgpt-market-monitor)")
+        self.assertEqual(captured["timeout"], 60)
+
+    def test_fetch_all_rejects_incomplete_csv(self):
+        text = self.csv(history(800))
+        for body in ("", "observation_date,NIKKEI225\n", text[:200]):
+            class Response:
+                status = 200
+
+                def read(self, body=body):
+                    return body.encode("utf-8")
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args):
+                    return False
+
+            with patch("index_drawdown.urlopen", lambda req, timeout=None: Response()):
+                with self.assertRaises(ValueError):
+                    self.collector.fetch_all()
+
+    def test_main_keeps_existing_payload_on_fetch_failure(self):
+        import tempfile
+        stamp = datetime(2026, 10, 17, 3, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "drawdown.json"
+            out.write_text('{"current_date": "2026-10-16"}\n', encoding="utf-8")
+            collector = NikkeiCollector("N225", out)
+            for failure in (TimeoutError("The read operation timed out"),
+                            ValueError("FRED NIKKEI225 header missing")):
+                with patch("index_drawdown.utcnow", return_value=stamp), \
+                     patch.object(collector, "fetch_all", side_effect=failure):
+                    self.assertEqual(collector.main([]), 2)
+                self.assertEqual(out.read_text(encoding="utf-8"),
+                                 '{"current_date": "2026-10-16"}\n')
+
+    def test_main_keeps_existing_payload_on_regressed_date(self):
+        # A truncated response ending at an older session must not overwrite
+        # the newer published payload.
+        import tempfile
+        rows = history(800, latest=date(2026, 10, 14))
+        stamp = datetime(2026, 10, 17, 3, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "drawdown.json"
+            out.write_text('{"current_date": "2026-10-16"}\n', encoding="utf-8")
+            collector = NikkeiCollector("N225", out)
+            with patch("index_drawdown.utcnow", return_value=stamp), \
+                 patch.object(collector, "fetch_all", return_value=(rows, len(rows))):
+                self.assertEqual(collector.main([]), 2)
+            self.assertEqual(out.read_text(encoding="utf-8"),
+                             '{"current_date": "2026-10-16"}\n')
+
 
 if __name__ == "__main__":
     unittest.main()
