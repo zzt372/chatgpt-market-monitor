@@ -19,7 +19,7 @@
   "drawdown_3y_pct": -6.674314771970078,
   "total_records": 13091,
   "finalized_records": 13091,
-  "fetched_at": "2026-12-05T19:28:22.902957Z",
+  "fetched_at": "2026-12-05T20:29:04.735079Z",
   "source": "Cboe delayed quotes",
   "source_endpoint": "https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_SPX.json",
   "source_kind": "exchange-historical-close",
